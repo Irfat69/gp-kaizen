@@ -1,0 +1,270 @@
+<?xml version="1.0"?>
+<robot name="f1_car">
+
+  <!-- Châssis  -->
+  <link name="chassis">
+    <visual>
+      <geometry>
+        <box size="3 1 0.4"/> <!-- Taille du châssis -->
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="3 1 0.4"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="36.0"/>
+      <inertia ixx="3.0" ixy="0" ixz="0" iyy="1.2" iyz="0" izz="3.0"/>
+    </inertial>
+  </link>
+ <!-- Châssis 2 -->
+<joint name="chassis2_joint" type="fixed">
+  <parent link="chassis"/> <!-- Le premier châssis -->
+  <child link="chassis2"/> <!-- Le deuxième châssis -->
+  <origin xyz="-0.8 0 0.3" rpy="0 0 0"/> <!-- Position du deuxième châssis -->
+</joint>
+
+<link name="chassis2">
+  <visual>
+    <geometry>
+      <box size="1.6 0.625 0.3"/> <!-- Taille du châssis -->
+    </geometry>
+  </visual>
+  <collision>
+    <geometry>
+      <box size="1.6 0.625 0.3"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="0.0"/>
+    <inertia ixx="0.33" ixy="0" ixz="0" iyy="0.14" iyz="0" izz="0.33"/>
+  </inertial>
+</link>
+
+  
+
+
+  <!-- Roues -->
+  <link name="roue_avant_gauche">
+    <visual>
+      <geometry>
+        <cylinder length="0.125" radius="0.1"/> <!-- Roues avant plus petites -->
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.125" radius="0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.00625" ixy="0" ixz="0" iyy="0.00625" iyz="0" izz="0.003125"/>
+    </inertial>
+  </link>
+
+  <link name="roue_avant_droite">
+    <visual>
+      <geometry>
+        <cylinder length="0.125" radius="0.1"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.125" radius="0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.00625" ixy="0" ixz="0" iyy="0.00625" iyz="0" izz="0.003125"/>
+    </inertial>
+  </link>
+
+  <link name="roue_arriere_gauche">
+    <visual>
+      <geometry>
+        <cylinder length="0.5" radius="0.4"/> <!-- Roues arrière plus grandes -->
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.5" radius="0.4"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="21.0"/>
+      <inertia ixx="0.168" ixy="0" ixz="0" iyy="0.168" iyz="0" izz="0.084"/>
+    </inertial>
+  </link>
+
+  <link name="roue_arriere_droite">
+    <visual>
+      <geometry>
+        <cylinder length="0.5" radius="0.4"/>
+      </geometry>
+     <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.5" radius="0.4"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="21.0"/>
+      <inertia ixx="0.168" ixy="0" ixz="0" iyy="0.168" iyz="0" izz="0.084"/>
+    </inertial>
+  </link>
+
+  <!-- Aileron avant -->
+  <link name="aileron_avant">
+    <visual>
+      <geometry>
+        <box size="1.4 0.25 0.1"/> 
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="1.4 0.25 0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="75.0"/>
+      <inertia ixx="0.04" ixy="0.0" ixz="0" iyy="0.003125" iyz="0" izz="0.04"/> 
+    </inertial>
+  </link>
+
+  <!-- Aileron arrière -->
+  <link name="aileron_arriere">
+    <visual>
+      <geometry>
+        <box size="1.6 0.25 0.2"/> 
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="1.6 0.25 0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="0.04" ixy="0.0" ixz="0" iyy="0.003125" iyz="0" izz="0.04"/> 
+    </inertial>
+  </link>
+
+   <!-- rotule roue avant gauche-->
+ <link name="rotule_avant_gauche">
+    <visual>
+      <geometry>
+        <cylinder length="0.375" radius="0.3"/> 
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.375" radius="0.3"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="13.0"/>
+      <inertia ixx="0.05" ixy="0" ixz="0" iyy="0.05" iyz="0" izz="0.05"/>
+    </inertial>
+  </link>
+
+  <!-- rotule roue avant droite-->
+   <link name="rotule_avant_droite">
+    <visual>
+      <geometry>
+        <cylinder length="0.375" radius="0.3"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.375" radius="0.3"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="13.0"/>
+      <inertia ixx="0.05" ixy="0" ixz="0" iyy="0.05" iyz="0" izz="0.05"/>
+    </inertial>
+  </link>
+
+  <!-- Articulations pour les pneux -->
+  <joint name="artrotule_avant_gauche" type="continuous">
+    <parent link="roue_avant_gauche"/>
+    <child link="rotule_avant_gauche"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="150"/> 
+  </joint>
+
+    <joint name="artrotule_avant_droite" type="continuous">
+    <parent link="roue_avant_droite"/>
+    <child link="rotule_avant_droite"/>
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="150"/> 
+  </joint>
+
+  <!-- Articulations pour les roues -->
+  <joint name="art_avant_gauche" type="continuous">
+    <parent link="chassis"/>
+    <child link="roue_avant_gauche"/>
+    <origin xyz="1 0.5 -0.1" rpy="-1.57 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="art_avant_droite" type="continuous">
+    <parent link="chassis"/>
+    <child link="roue_avant_droite"/>
+    <origin xyz="1 -0.5 -0.1" rpy="-1.57 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="art_arriere_gauche" type="continuous">
+    <parent link="chassis"/>
+    <child link="roue_arriere_gauche"/>
+    <origin xyz="-1.2 0.75 0" rpy="-1.57 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="150"/>
+
+  </joint>
+
+  <joint name="art_arriere_droite" type="continuous">
+    <parent link="chassis"/>
+    <child link="roue_arriere_droite"/>
+    <origin xyz="-1.2 -0.75 0" rpy="-1.57 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="150"/>
+
+  </joint>
+
+  <!-- Ailerons -->
+  <joint name="aileron_avant_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="aileron_avant"/>
+    <origin xyz="1.5 0 0" rpy="0 0 -1.57"/>
+  </joint>
+
+  <joint name="aileron_arriere_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="aileron_arriere"/>
+    <origin xyz="-1.7 0 0.4" rpy="0 0 -1.57"/>
+  </joint>
+</robot>
+
